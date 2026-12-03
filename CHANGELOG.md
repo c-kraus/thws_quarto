@@ -1,5 +1,19 @@
 # Changelog
 
+## [2.0.5] — 2026-12-03
+
+Release nur für `moodle-html` (jetzt 1.1.0). `reader` / `handout` bleiben 2.0.3, `tutorial` 2.0.4.
+
+### moodle
+- **Fix: Buchseiten wuchsen von Kapitel zu Kapitel.** In Büchern und Websites bettete das
+  self-contained-Format Quartos `<link rel="prev">` als data:-URI ein, also die komplette
+  vorherige Seite samt deren Vorgängerin (ein Buch mit zwölf Kapiteln: Kapitel 12 99 MB,
+  Anhang 126 MB statt je knapp 3 MB). Neues Post-Render-Skript
+  `strip_prev_links.ts` setzt den Link nach dem Rendern zurück; Einbindung per
+  `post-render: _extensions/c-kraus/moodle/strip_prev_links.ts` in `_quarto.yml` (README, Abschnitt 6).
+- README: Videos von externen Servern mit `data-external="1"` einbinden, sonst bettet das
+  Format das MP4 ein.
+
 ## [2.0.4] — 2026-11-04
 
 Patch-Release nur für `tutorial-typst`. `reader` / `handout` bleiben 2.0.3, `moodle-html` 1.0.0.

@@ -248,6 +248,24 @@ Drücken Sie in VS Code oben rechts den **Render**-Button (blauer Pfeil bzw. `Ct
 
 🎉 **Fertig!** Laden Sie die HTML-Datei oder das PDF in Moodle hoch und danken Sie dem Studiendekan.
 
+### 📚 Bücher und Websites mit `moodle-html`
+
+Rendern Sie ein **Quarto-Buch oder eine Website** (`_quarto.yml` mit `project: type: book` oder `website`) im Format `moodle-html`, tragen Sie in `_quarto.yml` dieses Skript ein:
+
+```yaml
+project:
+  type: book
+  post-render: _extensions/c-kraus/moodle/strip_prev_links.ts
+```
+
+Ohne die Zeile wird jede Seite mit jedem Kapitel größer: Quarto verweist im Seitenkopf auf die vorherige Seite, und weil `moodle-html` alles in die Seite einbettet, steckt am Ende die komplette vorherige Seite darin (in einem Buch mit zwölf Kapiteln wurde Kapitel 12 so 99 MB groß). Das Skript setzt nach dem Rendern wieder einen normalen Link; die Vor-/Zurück-Pfeile und die Widgets bleiben unverändert. Für einzelne `.qmd`-Dateien ist es nicht nötig.
+
+Videos von einem Server (z. B. Nextcloud) binden Sie aus demselben Grund mit `data-external="1"` ein, sonst landet das ganze MP4 in der Seite:
+
+```html
+<video data-external="1" controls preload="metadata" style="width:100%" src="https://…/download/video.mp4"></video>
+```
+
 ---
 
 ## 🔄 7. Updates & Wartung
